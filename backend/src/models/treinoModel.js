@@ -1,6 +1,5 @@
-const mongoose = require('mongoose')
-
-const Exercicio = require('./exercicioModel');
+import mongoose from 'mongoose';
+import Exercicio from './exercicioModel.js';
 
 const treinoSchema = new mongoose.Schema(
     {
@@ -91,4 +90,4 @@ treinoSchema.pre('save', function (next) {
 
 const Treino = mongoose.model('Treino', treinoSchema, 'Treinos');
 
-module.exports = Treino;
+export default Treino;

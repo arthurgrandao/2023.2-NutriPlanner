@@ -1,12 +1,11 @@
-const mongoose = require('mongoose');
-const nodemailer = require('nodemailer');
-const ics = require('ics');
+import mongoose from 'mongoose';
+import nodemailer from 'nodemailer';
+import ics from 'ics';
+import Paciente from './../models/pacienteModel.js';
+import Consulta from './../models/consultasModel.js';
+import dotenv from 'dotenv';
 
-const Paciente = require('./../models/pacienteModel');
-const Consulta = require('./../models/consultasModel');
-
-const { configDotenv } = require('dotenv');
-
+dotenv.config();
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -15,7 +14,6 @@ const transporter = nodemailer.createTransport({
     pass: process.env.PASSWORD,
   },
 });
-
 
 const validarPaciente = async (paciente) => {
   if (!paciente)
@@ -47,7 +45,7 @@ const checarHorario = async (dataInicio) => {
   return true;
 };
 
-exports.agendarConsulta = async (req, res) => {
+export const agendarConsulta = async (req, res) => {
   try {
     // Validação dos dados
     const local = req.body.local;
@@ -147,13 +145,11 @@ exports.agendarConsulta = async (req, res) => {
   }
 };
 
-
-
-exports.reagendarConsulta = async (req, res) => {
+export const reagendarConsulta = async (req, res) => {
   try {
     // Validação dos dados
     const data = new Date(req.body.dtConsulta)
-    const horarioDisponivel = checarHorario(data)
+    const horarioDisponivel = await checarHorario(data)
 
     if (!horarioDisponivel) {
       return res.status(404).json({

@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const pacienteSchema = new mongoose.Schema({
     dtAdmissao: {
@@ -143,7 +143,6 @@ const pacienteSchema = new mongoose.Schema({
     }
 });
 
-
 const Paciente = mongoose.model('Paciente', pacienteSchema, 'Pacientes');
 
-module.exports = Paciente;
+export default Paciente;

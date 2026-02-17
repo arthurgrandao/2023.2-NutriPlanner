@@ -1,8 +1,7 @@
-// Model de exercicio
-const Exercicio = require('./../models/exercicioModel');
+import Exercicio from './../models/exercicioModel.js';
 
 // Busca exercicios
-exports.getExercicios = async (req, res) => {
+export const getExercicios = async (req, res) => {
     try {
         const data = await Exercicio.find(null, 'nome').sort({ 'nome': 1 });
 

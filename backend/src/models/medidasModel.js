@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const medidasSchema = new mongoose.Schema({
     idPaciente: {
@@ -56,7 +56,6 @@ const medidasSchema = new mongoose.Schema({
     }
 });
 
-
 const Medida = mongoose.model('Medida', medidasSchema, 'Medidas');
 
-module.exports = Medida;
+export default Medida;

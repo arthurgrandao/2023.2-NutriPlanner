@@ -1,5 +1,4 @@
-// models/exerciciosModel.js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const exerciciosSchema = new mongoose.Schema({
     nome: String
@@ -7,6 +6,5 @@ const exerciciosSchema = new mongoose.Schema({
 
 const Exercicio = mongoose.model('Exercicio', exerciciosSchema, 'Exercicios');
 
-
-module.exports = Exercicio;
+export default Exercicio;
 

@@ -1,10 +1,14 @@
-const moongoose = require('mongoose');
+import moongoose from 'mongoose';
 
 const DB_USER = process.env.DB_USER;
-const DB_PASSWORD = process.env.DB_PASSWORD; 
+const DB_PASSWORD = process.env.DB_PASSWORD;
+
+const MONGODB_URI = process.env.NODE_ENV === 'development'
+    ? 'mongodb://mongodb:27017/NutriPlanner'
+    : `mongodb+srv://${DB_USER}:${DB_PASSWORD}@nutriplanner.uja7pbr.mongodb.net/NutriPlanner?retryWrites=true&w=majority`;
 
 const connect = () => {
-    moongoose.connect(`mongodb+srv://${DB_USER}:${DB_PASSWORD}@nutriplanner.uja7pbr.mongodb.net/NutriPlanner?retryWrites=true&w=majority`)
+    moongoose.connect(MONGODB_URI)
 
     const connection = moongoose.connection;
     
@@ -18,4 +22,4 @@ const connect = () => {
 }
 
 connect();
-module.exports = moongoose;
+export default moongoose;

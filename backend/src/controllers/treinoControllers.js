@@ -1,8 +1,7 @@
-// Model de Treino
-const Treino = require('./../models/treinoModel');
+import Treino from './../models/treinoModel.js';
 
 // Cria treino
-exports.criaTreino = async (req, res) => {
+export const criaTreino = async (req, res) => {
     try {
         // Use o ID da rota conforme necessário na sua lógica de criação de treino
         const newTreino = await Treino.create({
@@ -28,7 +27,7 @@ exports.criaTreino = async (req, res) => {
 }
 
 // Get treinos paciente
-exports.getTreinos = async (req, res) => {
+export const getTreinos = async (req, res) => {
     try {
         const data = await Treino.find({ 'idPaciente': req.params.idPaciente }, '_id dtEmissao').sort({ 'dtEmissao': -1 });
 
@@ -46,7 +45,7 @@ exports.getTreinos = async (req, res) => {
 }
 
 // Get treino especifico
-exports.getTreino = async (req, res) => {
+export const getTreino = async (req, res) => {
     try {
         const data = await Treino.findOne({ '_id': req.params.idTreino, 'idPaciente': req.params.idPaciente });
 
@@ -65,7 +64,7 @@ exports.getTreino = async (req, res) => {
 
 // Editar treino
 
-exports.editarTreino = async (req, res) => {
+export const editarTreino = async (req, res) => {
     try {
         const data = await Treino.findOneAndUpdate({ '_id': req.params.idTreino, 'idPaciente': req.params.idPaciente }, req.body, { new: false });
 

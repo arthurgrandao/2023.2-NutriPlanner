@@ -1,5 +1,7 @@
-const express = require('express');
-require('dotenv').config();
+import express from 'express';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const routes = express.Router();
 
@@ -9,14 +11,13 @@ const users = [{
     pin: process.env.USER_PIN
 }];
 
-routes.post('/login', (req,res) =>{
-    const {pin} = req.body;
+routes.post('/login', (req, res) => {
+    const { pin } = req.body;
     const user = users.find(user => user.pin == pin);
-    if(user){
+    if (user) {
         return res.status(200).json(user);
     }
-    return res.status(401).json({message: 'Pin inválido'});
-
+    return res.status(401).json({ message: 'Pin inválido' });
 });
 
-module.exports = routes;
+export default routes;

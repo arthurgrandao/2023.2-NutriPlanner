@@ -1,11 +1,9 @@
-const express = require('express');
-const mongoose = require('mongoose');
-
-const consultas = require('./../controllers/consultaController');
+import express from 'express';
+import * as consultas from './../controllers/consultaController.js';
 
 const routes = express.Router();
 
 routes.route('/:idPaciente').post(consultas.agendarConsulta);
 routes.route('/:idPaciente/:idConsulta').patch(consultas.reagendarConsulta);
 
-module.exports = routes;
+export default routes;
