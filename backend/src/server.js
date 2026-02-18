@@ -1,11 +1,14 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import routes from './routes.js';
+// import routes from './routes.js';
+
+import authRoutes from './routes/authRoutes.js';
 import pacienteRoutes from './routes/pacienteRoutes.js';
 import consultaRoutes from './routes/consultaRoutes.js';
 import treinoRoutes from './routes/treinoRoutes.js';
-import './db/connection.js';
+import verificarAutenticacao from './middleware/authMiddleware.js';
+import { conectarBancoDados } from './db/connection.js';
 import './script.js';
 
 dotenv.config();
@@ -21,14 +24,51 @@ app.use(
 
 app.use(express.json());
 app.use(cors());
-app.use(routes);
+// app.use(routes);
 
 const port = process.env.PORT || 3000;
 
-app.listen(port, () => {
-    console.log(`Servidor rodando na porta ${port}`);
+const iniciarServidor = async () => {
+    try {
+        // Conectar ao banco de dados
+        await conectarBancoDados();
+
+        app.listen(port, () => {
+            console.log(`Servidor rodando na porta ${port}`);
+        });
+    } catch (erro) {
+        console.error('Erro ao iniciar servidor:', erro.message);
+        process.exit(1);
+    }
+};
+
+iniciarServidor();
+
+// ==================== ROTAS ====================
+
+app.use('/auth', authRoutes);
+
+app.use('/pacientes', verificarAutenticacao, pacienteRoutes);
+app.use('/consultas', verificarAutenticacao, consultaRoutes);
+app.use('/treinos', verificarAutenticacao, treinoRoutes);
+
+// ==================== MIDDLEWARE DE ERRO ====================
+
+// Rota não encontrada (404)
+app.use((req, res) => {
+    res.status(404).json({
+        mensagem: 'Rota inválida.',
+        metodo: req.method,
+        caminho: req.path,
+        erro: true
+    });
 });
 
-app.use('/pacientes', pacienteRoutes);
-app.use('/consultas', consultaRoutes);
-app.use('/treinos', treinoRoutes);
+// Middleware de erro global
+app.use((err, req, res, next) => {
+    console.error('Erro:', err);
+    res.status(err.status || 500).json({
+        mensagem: err.message || 'Erro interno do servidor',
+        erro: true
+    });
+});
