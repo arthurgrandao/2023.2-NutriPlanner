@@ -34,7 +34,7 @@ const iniciarServidor = async () => {
         await conectarBancoDados();
 
         // Inicializar scheduler
-        await inicializarScheduler();
+        inicializarScheduler();
 
         app.listen(port, () => {
             console.log(`Servidor rodando na porta ${port}`);
