@@ -8,6 +8,12 @@ import pacienteRoutes from '@/routes/pacienteRoutes.js';
 import medidaRoutes from '@/routes/medidaRoutes.js';
 import consultaRoutes from '@/routes/consultaRoutes.js';
 import treinoRoutes from '@/routes/treinoRoutes.js';
+import dietaRoutes from '@/routes/dietaRoutes.js';
+import alimentoRoutes from '@/routes/alimentoRoutes.js';
+import vegetalRoutes from '@/routes/vegetalRoutes.js';
+import suplementoRoutes from '@/routes/suplementoRoutes.js';
+import emailRoutes from '@/routes/emailRoutes.js';
+import pdfRoutes from '@/routes/pdfRoutes.js';
 import verificarAutenticacao from '@/middlewares/authMiddleware.js';
 import { conectarBancoDados } from '@/config/db.js';
 import { inicializarScheduler } from '@/scheduler/index.js';
@@ -56,6 +62,12 @@ app.use('/pacientes', verificarAutenticacao, pacienteRoutes);
 app.use('/medidas', verificarAutenticacao, medidaRoutes);
 app.use('/consultas', verificarAutenticacao, consultaRoutes);
 app.use('/treinos', verificarAutenticacao, treinoRoutes);
+app.use('/dietas', verificarAutenticacao, dietaRoutes);
+app.use('/alimentos', verificarAutenticacao, alimentoRoutes);
+app.use('/vegetais', verificarAutenticacao, vegetalRoutes);
+app.use('/suplementos', verificarAutenticacao, suplementoRoutes);
+app.use('/email', verificarAutenticacao, emailRoutes);
+app.use('/pdf', verificarAutenticacao, pdfRoutes);
 
 // ==================== MIDDLEWARE DE ERRO ====================
 
