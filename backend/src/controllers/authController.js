@@ -1,127 +1,64 @@
-import bcrypt from 'bcryptjs';
-import Usuario from '../models/usuarioModel.js';
-import { gerarToken } from '../config/jwt.js';
+import { LoginUseCase } from '@/useCases/auth/LoginUseCase.js';
+import { CriarUsuarioUseCase } from '@/useCases/auth/CriarUsuarioUseCase.js';
+import { VerificarAutenticacaoUseCase } from '@/useCases/auth/VerificarAutenticacaoUseCase.js';
+
+const loginUseCase = new LoginUseCase();
+const criarUsuarioUseCase = new CriarUsuarioUseCase();
+const verificarAutenticacaoUseCase = new VerificarAutenticacaoUseCase();
 
 export const login = async (req, res) => {
     try {
         const { email, senha } = req.body;
-
-        // Validar entrada
-        if (!email || !senha) {
-            return res.status(400).json({
-                mensagem: 'Email e senha são obrigatórios',
-                erro: true
-            });
-        }
-
-        // Buscar usuário no banco de dados
-        const usuario = await Usuario.findOne({ email: email });
-
-        if (!usuario) {
-            return res.status(401).json({
-                mensagem: 'Email ou senha incorretos',
-                erro: true
-            });
-        }
-
-        // Verificar senha
-        const senhaValida = await bcrypt.compare(senha, usuario.senha);
-
-        if (!senhaValida) {
-            return res.status(401).json({
-                mensagem: 'Email ou senha incorretos',
-                erro: true
-            });
-        }
-
-        // Gerar token JWT
-        const token = gerarToken(usuario._id, usuario.email);
-
+        const resultado = await loginUseCase.execute(email, senha);
+        
         return res.status(200).json({
             mensagem: 'Login realizado com sucesso',
-            token: token,
-            usuario: {
-                id: usuario._id,
-                email: usuario.email
-            },
+            token: resultado.token,
+            usuario: resultado.usuario,
             erro: false
         });
-    } catch (erro) {
-        console.error('Erro ao fazer login:', erro.message);
-        return res.status(500).json({
-            mensagem: 'Erro ao fazer login',
-            erro: true,
-            detalhes: erro.message
+    } catch (err) {
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
+            mensagem: err.message,
+            erro: true
         });
     }
 };
 
-// Função para criar usuário (apenas para administração inicial)
 export const criarUsuario = async (req, res) => {
     try {
         const { email, senha } = req.body;
-
-        // Validar entrada
-        if (!email || !senha) {
-            return res.status(400).json({
-                mensagem: 'Email e senha são obrigatórios',
-                erro: true
-            });
-        }
-
-        // Verificar se usuário já existe
-        const usuarioExistente = await Usuario.findOne({ email: email });
-
-        if (usuarioExistente) {
-            return res.status(409).json({
-                mensagem: 'Email já cadastrado',
-                erro: true
-            });
-        }
-
-        // Hash da senha
-        const saltRounds = 10;
-        const senhaHash = await bcrypt.hash(senha, saltRounds);
-
-        // Criar novo usuário
-        const novoUsuario = new Usuario({
-            email: email,
-            senha: senhaHash
-        });
-
-        await novoUsuario.save();
-
+        const resultado = await criarUsuarioUseCase.execute(email, senha);
+        
         return res.status(201).json({
             mensagem: 'Usuário criado com sucesso',
-            usuario: {
-                id: novoUsuario._id,
-                email: novoUsuario.email
-            },
+            usuario: resultado.usuario,
             erro: false
         });
-    } catch (erro) {
-        console.error('Erro ao criar usuário:', erro.message);
-        return res.status(500).json({
-            mensagem: 'Erro ao criar usuário',
-            erro: true,
-            detalhes: erro.message
+    } catch (err) {
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
+            mensagem: err.message,
+            erro: true
         });
     }
 };
 
-// Verificar se o token é válido
 export const verificarAutenticacaoStatus = (req, res) => {
     try {
+        const resultado = verificarAutenticacaoUseCase.execute(req.usuario);
+        
         return res.status(200).json({
             mensagem: 'Autenticado com sucesso',
-            usuario: req.usuario,
+            usuario: resultado.usuario,
             erro: false
         });
-    } catch (erro) {
-        return res.status(500).json({
-            mensagem: 'Erro ao verificar autenticação',
-            erro: true,
-            detalhes: erro.message
+    } catch (err) {
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
+            mensagem: err.message,
+            erro: true
         });
     }
 };

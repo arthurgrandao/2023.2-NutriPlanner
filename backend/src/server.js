@@ -3,13 +3,13 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 // import routes from './routes.js';
 
-import authRoutes from './routes/authRoutes.js';
-import pacienteRoutes from './routes/pacienteRoutes.js';
-import consultaRoutes from './routes/consultaRoutes.js';
-import treinoRoutes from './routes/treinoRoutes.js';
-import verificarAutenticacao from './middleware/authMiddleware.js';
-import { conectarBancoDados } from './db/connection.js';
-import './script.js';
+import authRoutes from '@/routes/authRoutes.js';
+import pacienteRoutes from '@/routes/pacienteRoutes.js';
+import consultaRoutes from '@/routes/consultaRoutes.js';
+import treinoRoutes from '@/routes/treinoRoutes.js';
+import verificarAutenticacao from '@/middlewares/authMiddleware.js';
+import { conectarBancoDados } from '@/config/db.js';
+import { inicializarScheduler } from '@/scheduler/index.js';
 
 dotenv.config();
 
@@ -32,6 +32,9 @@ const iniciarServidor = async () => {
     try {
         // Conectar ao banco de dados
         await conectarBancoDados();
+
+        // Inicializar scheduler
+        await inicializarScheduler();
 
         app.listen(port, () => {
             console.log(`Servidor rodando na porta ${port}`);

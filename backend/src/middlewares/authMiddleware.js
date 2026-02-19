@@ -1,4 +1,4 @@
-import { verificarToken } from '../config/jwt.js';
+import { verificarToken } from '@/config/jwt.js';
 
 export const verificarAutenticacao = (req, res, next) => {
     try {

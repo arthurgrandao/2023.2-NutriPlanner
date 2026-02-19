@@ -1,6 +1,6 @@
 import express from 'express';
-import * as auth from '../controllers/authController.js';
-import verificarAutenticacao from '../middleware/authMiddleware.js';
+import * as auth from '@/controllers/authController.js';
+import verificarAutenticacao from '@/middlewares/authMiddleware.js';
 
 const routes = express.Router();
 

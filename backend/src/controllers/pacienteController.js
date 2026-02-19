@@ -1,8 +1,17 @@
-import mongoose from 'mongoose';
 import validator from 'validator';
-import diacritic from 'diacritic';
-import Paciente from './../models/pacienteModel.js';
-import Medida from './../models/medidasModel.js';
+import { CadastroPacienteUseCase } from '@/useCases/paciente/CadastroPacienteUseCase.js';
+import { BuscarPacientesUseCase } from '@/useCases/paciente/BuscarPacientesUseCase.js';
+import { GetPacienteUseCase } from '@/useCases/paciente/GetPacienteUseCase.js';
+import { UpdatePacienteUseCase } from '@/useCases/paciente/UpdatePacienteUseCase.js';
+import { BuscaQuantidadeUseCase } from '@/useCases/paciente/BuscaQuantidadeUseCase.js';
+import { BuscaAniversariantesUseCase } from '@/useCases/paciente/BuscaAniversariantesUseCase.js';
+
+const cadastroPacienteUseCase = new CadastroPacienteUseCase();
+const buscarPacientesUseCase = new BuscarPacientesUseCase();
+const getPacienteUseCase = new GetPacienteUseCase();
+const updatePacienteUseCase = new UpdatePacienteUseCase();
+const buscaQuantidadeUseCase = new BuscaQuantidadeUseCase();
+const buscaAniversariantesUseCase = new BuscaAniversariantesUseCase();
 
 // Validadores de E-mail e Telefone
 
@@ -29,43 +38,19 @@ export const checkTelefone = async (req, res, next) => {
 // Funcao de Cadastro de paciente e suas medidas no BD
 
 export const cadastroPaciente = async (req, res) => {
-    let newPaciente;
-    let newMedida;
-    
     try {
-        // Criar o Paciente
-        newPaciente = await Paciente.create(req.body.paciente);
-
-        // Adicionar o id do Paciente às informações da Medida
-        const medidaData = {
-            idPaciente: newPaciente._id,
-            ...req.body.medida,
-        };
-
-        // Criar a Medida
-        newMedida = await Medida.create(medidaData);
-
-        return res.status(200).json({
+        const data = await cadastroPacienteUseCase.execute(req.body.paciente, req.body.medida);
+        
+        return res.status(201).json({
             status: "sucesso",
             message: "Paciente e Medida criados com sucesso",
-            data: { 
-                paciente: newPaciente,
-                medida: newMedida
-            }    
+            data
         });
     } catch (err) {
-        // Se houver um erro em qualquer uma das etapas, desfazer as operações já realizadas
-        if (newPaciente) {
-            await Paciente.deleteOne({ _id: newPaciente._id });
-        }
-    
-        if (newMedida) {
-            await Medida.deleteOne({ _id: newMedida._id });
-        }
-    
-        return res.status(400).json({
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
             status: "falha",
-            message: err
+            message: err.message
         });
     }
 };
@@ -74,21 +59,16 @@ export const cadastroPaciente = async (req, res) => {
 
 export const buscarPacientes = async (req, res) => {
     try {
-        let nomeBusca;
-        
-        if(req.params.nome === undefined) nomeBusca = ""; 
-        else nomeBusca = diacritic.clean(req.params.nome.replace(/-/g, ' ')).toLowerCase();
-
-        const data = await Paciente.find({}, 'nome dtNascimento ativo').sort({ nome: 1 });
-
-        const result = data.filter(paciente => diacritic.clean(paciente.nome).toLowerCase().includes(nomeBusca));
+        const nome = req.params.nome || '';
+        const data = await buscarPacientesUseCase.execute(nome);
 
         return res.status(200).json({
             status: "sucesso",
-            data: result
+            data
         });
     } catch (err) {
-        return res.status(400).json({
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
             status: "falha",
             message: err.message
         });
@@ -98,82 +78,37 @@ export const buscarPacientes = async (req, res) => {
 // Método GET
 
 export const getPaciente = async (req, res) => {
-    const pacienteId = req.params.pacienteId;
-    try{
-        const paciente = await Paciente.findById(pacienteId);
-
-        if(!paciente) {
-            return res.status(404).json({
-                status: "falha",
-                message: "Paciente não encontrado"
-            });
-        }
-        const medida = await Medida.findOne({idPaciente: paciente._id});
-
-        if(!medida){
-            return res.status(404).json({
-                status: "falha",
-                message: "Medida não encontrada para este paciente"
-            });
-        }
+    try {
+        const pacienteId = req.params.pacienteId;
+        const data = await getPacienteUseCase.execute(pacienteId);
 
         return res.status(200).json({
             status: "sucesso",
-            data:{
-                paciente: paciente,
-                medida: medida
-            }
+            data
         });
-    }
-    catch(err){
-        return res.status(500).json({
+    } catch (err) {
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
             status: "falha",
             message: err.message
-        })
+        });
     }
 }
 
 // Método UPDATE - PATCH
 
 export const updatePaciente = async (req, res) => {
-    const pacienteId = req.params.pacienteId;
-
-    try{
-        const encontrarPaciente = await Paciente.findById(pacienteId);
-
-        if(!encontrarPaciente){
-            return res.status(404).json({
-                status: "falha",
-                message: "Paciente não encontrado"
-            });
-        }
-
-        await Paciente.findByIdAndUpdate(pacienteId, req.body.paciente, {new: true});
-
-        const medida = await Medida.findOne({idPaciente: pacienteId});
-
-        if(!medida){
-            return res.status(404).json({
-                status: "falha",
-                message: "Medida não encontrada para este paciente"
-            });
-        }
-
-        // Atualizar medida
-        const atualizarMedida = {
-            ...req.body.medida,
-            imc: (req.body.medida.pesoJejum / (req.body.medida.altura ** 2)).toFixed(2)
-        };
-
-        await Medida.findByIdAndUpdate(medida._id, atualizarMedida, {new: true})
+    try {
+        const pacienteId = req.params.pacienteId;
+        await updatePacienteUseCase.execute(pacienteId, req.body.paciente, req.body.medida);
 
         return res.status(200).json({
             status: "sucesso",
             message: "Paciente e medida atualizados com sucesso"
         });
-    }
-    catch(err){
-        return res.status(400).json({
+    } catch (err) {
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
             status: "falha",
             message: err.message
         });
@@ -182,52 +117,34 @@ export const updatePaciente = async (req, res) => {
 
 export const buscaQuantidade = async (req, res) => {
     try {
-        const quantidadeTotal = await Paciente.countDocuments();
-        const quantidadeAtivos = await Paciente.countDocuments({ativo: true});
+        const data = await buscaQuantidadeUseCase.execute();
 
         return res.status(200).json({
             status: "sucesso",
-            dados: { 
-                Total: quantidadeTotal,
-                Ativos: quantidadeAtivos,
-                Inativos: quantidadeTotal - quantidadeAtivos
-            }    
+            dados: data
         });
-    }
-    catch(err) {
-        return res.status(400).json({
+    } catch (err) {
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
             status: "falha",
-            message: err
+            message: err.message
         });
     }
 }
 
 export const buscaAniversariantes = async (req, res) => {
-    try{
-        const dataAtual = new Date();
-        const dataDaquiQuinzeDias = new Date(new Date().setDate(dataAtual.getDate() + 15));
-
-        const aniversariantes = await Paciente.find({
-            $expr: {
-                $and: [
-                    { $gte: [{ $dayOfMonth: "$dtNascimento" }, { $dayOfMonth: dataAtual }] },
-                    { $gte: [{ $month: "$dtNascimento" }, { $month: dataAtual }] },
-                    { $lte: [{ $dayOfMonth: "$dtNascimento" }, { $dayOfMonth: dataDaquiQuinzeDias }] },
-                    { $lte: [{ $month: "$dtNascimento" }, { $month: dataDaquiQuinzeDias }] },
-                ]
-            }
-        }).sort({ dtNascimento: 1});
+    try {
+        const data = await buscaAniversariantesUseCase.execute();
 
         return res.status(200).json({
             status: "sucesso",
-            data: { 
-                aniversariantes: aniversariantes,
-            }    
+            data
         });
-    }catch(err){
-        return res.status(400).json({
+    } catch (err) {
+        const statusCode = err.statusCode || 500;
+        return res.status(statusCode).json({
             status: "falha",
-            message: err
-        })
+            message: err.message
+        });
     }
 }

@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import Exercicio from './exercicioModel.js';
+import Exercicio from './exercicios.js';
 
 const treinoSchema = new mongoose.Schema(
     {
