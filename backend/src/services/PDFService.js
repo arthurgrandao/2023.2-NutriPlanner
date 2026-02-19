@@ -58,12 +58,7 @@ export class PDFService {
             
             const pdf = await page.pdf({
                 format: 'A4',
-                margin: {
-                    top: '1cm',
-                    right: '1cm',
-                    bottom: '1cm',
-                    left: '1cm'
-                }
+                printBackground: true,
             });
 
             await page.close();
@@ -98,12 +93,7 @@ export class PDFService {
             
             const pdf = await page.pdf({
                 format: 'A4',
-                margin: {
-                    top: '1cm',
-                    right: '1cm',
-                    bottom: '1cm',
-                    left: '1cm'
-                }
+                printBackground: true,
             });
 
             await page.close();
@@ -138,12 +128,7 @@ export class PDFService {
 
             const pdf = await page.pdf({
                 format: 'A4',
-                margin: {
-                    top: '1cm',
-                    right: '1cm',
-                    bottom: '1cm',
-                    left: '1cm'
-                }
+                printBackground: true,
             });
 
             await page.close();
@@ -176,12 +161,7 @@ export class PDFService {
             
             const pdf = await page.pdf({
                 format: 'A4',
-                margin: {
-                    top: '1cm',
-                    right: '1cm',
-                    bottom: '1cm',
-                    left: '1cm'
-                }
+                printBackground: true,
             });
 
             await page.close();
@@ -304,6 +284,12 @@ export class PDFService {
         `;
     }
 
+    formatarNomeExercicio(nome) {
+        if (!nome) return 'Exercicio sem nome';
+        if (/^[a-f0-9]{24}$/i.test(nome)) return 'Exercicio nao cadastrado';
+        return nome;
+    }
+
     gerarHTMLTreino(treino, paciente) {
         const dataEmissao = new Date(treino.dtEmissao).toLocaleDateString('pt-BR');
 
@@ -330,6 +316,7 @@ export class PDFService {
         tr:last-child td { border-bottom: none; }
         tr:nth-child(even) { background: #fafafa; }
         .tecnica { font-size: 11px; color: #999; margin-top: 3px; }
+        .exercicio-invalido { color: #e74c3c; font-style: italic; }
         .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #D9D9D9; color: #999; font-size: 12px; }
     </style>
 </head>
@@ -360,14 +347,17 @@ export class PDFService {
                             </tr>
                         </thead>
                         <tbody>
-                            ${sessao.exercicios.map(ex => `
+                            ${sessao.exercicios.map(ex => {
+                                const nomeExercicio = this.formatarNomeExercicio(ex.nome);
+                                const isInvalido = nomeExercicio !== ex.nome;
+                                return `
                                 <tr>
-                                    <td>${ex.nome}${ex.tecnicaAvancada ? `<div class="tecnica">${ex.tecnicaAvancada}</div>` : ''}</td>
+                                    <td${isInvalido ? ' class="exercicio-invalido"' : ''}>${nomeExercicio}${ex.tecnicaAvancada ? `<div class="tecnica">${ex.tecnicaAvancada}</div>` : ''}</td>
                                     <td>${ex.series}</td>
                                     <td>${ex.repeticoes}</td>
                                     <td>${ex.carga || '-'}</td>
                                 </tr>
-                            `).join('')}
+                            `}).join('')}
                         </tbody>
                     </table>
                 </div>
