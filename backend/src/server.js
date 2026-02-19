@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 
 import authRoutes from '@/routes/authRoutes.js';
 import pacienteRoutes from '@/routes/pacienteRoutes.js';
+import medidaRoutes from '@/routes/medidaRoutes.js';
 import consultaRoutes from '@/routes/consultaRoutes.js';
 import treinoRoutes from '@/routes/treinoRoutes.js';
 import verificarAutenticacao from '@/middlewares/authMiddleware.js';
@@ -52,6 +53,7 @@ iniciarServidor();
 app.use('/auth', authRoutes);
 
 app.use('/pacientes', verificarAutenticacao, pacienteRoutes);
+app.use('/medidas', verificarAutenticacao, medidaRoutes);
 app.use('/consultas', verificarAutenticacao, consultaRoutes);
 app.use('/treinos', verificarAutenticacao, treinoRoutes);
 

@@ -35,15 +35,15 @@ export const checkTelefone = async (req, res, next) => {
     next(); 
 };
 
-// Funcao de Cadastro de paciente e suas medidas no BD
+// Funcao de Cadastro de paciente no BD
 
 export const cadastroPaciente = async (req, res) => {
     try {
-        const data = await cadastroPacienteUseCase.execute(req.body.paciente, req.body.medida);
+        const data = await cadastroPacienteUseCase.execute(req.body.paciente);
         
         return res.status(201).json({
             status: "sucesso",
-            message: "Paciente e Medida criados com sucesso",
+            message: "Paciente criado com sucesso",
             data
         });
     } catch (err) {
