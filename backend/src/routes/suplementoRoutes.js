@@ -1,6 +1,6 @@
 import express from 'express';
-import { criarSuplemento, getSupplementos, getSuplemento, editarSuplemento, deletarSuplemento } from '@/controllers/suplementoController.js';
-import authMiddleware from '@/middlewares/authMiddleware.js';
+import { criarSuplemento, getSupplementos, getSuplemento, editarSuplemento, deletarSuplemento } from '#controllers/suplementoController.js';
+import authMiddleware from '#middlewares/authMiddleware.js';
 
 const router = express.Router();
 

@@ -1,6 +1,6 @@
 import express from 'express';
-import { criarVegetal, getVegetais, getVegetal, editarVegetal, deletarVegetal } from '@/controllers/vegetalController.js';
-import authMiddleware from '@/middlewares/authMiddleware.js';
+import { criarVegetal, getVegetais, getVegetal, editarVegetal, deletarVegetal } from '#controllers/vegetalController.js';
+import authMiddleware from '#middlewares/authMiddleware.js';
 
 const router = express.Router();
 

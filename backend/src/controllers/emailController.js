@@ -1,6 +1,6 @@
-import { EnviarEmailAvisoUseCase } from '@/useCases/email/EnviarEmailAvisoUseCase.js';
-import { EnviarEmailTreinoUseCase } from '@/useCases/email/EnviarEmailTreinoUseCase.js';
-import { EnviarEmailDietaUseCase } from '@/useCases/email/EnviarEmailDietaUseCase.js';
+import { EnviarEmailAvisoUseCase } from '#useCases/email/EnviarEmailAvisoUseCase.js';
+import { EnviarEmailTreinoUseCase } from '#useCases/email/EnviarEmailTreinoUseCase.js';
+import { EnviarEmailDietaUseCase } from '#useCases/email/EnviarEmailDietaUseCase.js';
 
 const enviarEmailAvisoUseCase = new EnviarEmailAvisoUseCase();
 const enviarEmailTreinoUseCase = new EnviarEmailTreinoUseCase();

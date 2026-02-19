@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import Usuario from '@/models/usuarios.js';
+import Usuario from '#models/usuarios.js';
 
 export class CriarUsuarioUseCase {
     async execute(email, senha) {

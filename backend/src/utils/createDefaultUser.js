@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
-import { conectarBancoDados, desconectarBancoDados } from '@/config/db.js';
-import Usuario from '@/models/usuarios.js';
+import { conectarBancoDados, desconectarBancoDados } from '#config/db.js';
+import Usuario from '#models/usuarios.js';
 
 // Script para criar um usuário padrão no banco de dados
 // Executar: node createDefaultUser.js ou npm run create-user

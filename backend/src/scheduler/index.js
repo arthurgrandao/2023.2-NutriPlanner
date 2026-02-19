@@ -1,6 +1,6 @@
 import cron from 'node-cron';
-import { aniversarioJob } from '@/scheduler/jobs/AniversarioJob.js';
-import { consultasProximasJob } from '@/scheduler/jobs/ConsultasProximasJob.js';
+import { aniversarioJob } from '#scheduler/jobs/AniversarioJob.js';
+import { consultasProximasJob } from '#scheduler/jobs/ConsultasProximasJob.js';
 
 // Job 1: Aniversários - 09:00 all days
 cron.schedule('0 9 * * *', aniversarioJob);

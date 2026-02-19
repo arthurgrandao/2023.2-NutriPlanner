@@ -1,8 +1,8 @@
-import CriarAlimentoUseCase from '@/useCases/alimento/CriarAlimentoUseCase.js';
-import GetAlimentosUseCase from '@/useCases/alimento/GetAlimentosUseCase.js';
-import GetAlimentoUseCase from '@/useCases/alimento/GetAlimentoUseCase.js';
-import EditarAlimentoUseCase from '@/useCases/alimento/EditarAlimentoUseCase.js';
-import DeletarAlimentoUseCase from '@/useCases/alimento/DeletarAlimentoUseCase.js';
+import CriarAlimentoUseCase from '#useCases/alimento/CriarAlimentoUseCase.js';
+import GetAlimentosUseCase from '#useCases/alimento/GetAlimentosUseCase.js';
+import GetAlimentoUseCase from '#useCases/alimento/GetAlimentoUseCase.js';
+import EditarAlimentoUseCase from '#useCases/alimento/EditarAlimentoUseCase.js';
+import DeletarAlimentoUseCase from '#useCases/alimento/DeletarAlimentoUseCase.js';
 
 const criarAlimentoUseCase = new CriarAlimentoUseCase();
 const getAlimentosUseCase = new GetAlimentosUseCase();

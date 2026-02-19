@@ -1,5 +1,5 @@
-import Consulta from '@/models/consultas.js';
-import EmailService from '@/services/EmailService.js';
+import Consulta from '#models/consultas.js';
+import { EmailService } from '#services/EmailService.js';
 
 export async function consultasProximasJob() {
     try {
@@ -22,13 +22,14 @@ export async function consultasProximasJob() {
         }
 
         let lembretesEnviados = 0;
+        const emailService = new EmailService();
 
         for (const consulta of consultasProximas) {
             try {
                 const paciente = consulta.idPaciente;
                 
                 // TODO: Implement enviarLembrete method in EmailService
-                await EmailService.enviarLembrete(paciente, consulta);
+                await emailService.enviarLembrete(paciente, consulta);
                 
                 consulta.lembradoEnviado = true;
                 await consulta.save();

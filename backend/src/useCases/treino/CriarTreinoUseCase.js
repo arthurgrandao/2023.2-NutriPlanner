@@ -1,4 +1,4 @@
-import Treino from '@/models/treinos.js';
+import Treino from '#models/treinos.js';
 
 export class CriarTreinoUseCase {
     async execute(idPaciente, treinoData) {

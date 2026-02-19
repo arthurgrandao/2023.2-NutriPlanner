@@ -1,7 +1,7 @@
-import { PDFService } from '@/services/PDFService.js';
-import Treino from '@/models/treinos.js';
-import Dieta from '@/models/dietas.js';
-import Paciente from '@/models/pacientes.js';
+import { PDFService } from '#services/PDFService.js';
+import Treino from '#models/treinos.js';
+import Dieta from '#models/dietas.js';
+import Paciente from '#models/pacientes.js';
 
 const pdfService = new PDFService();
 

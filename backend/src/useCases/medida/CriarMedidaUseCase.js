@@ -1,5 +1,5 @@
-import Medida from '@/models/medidas.js';
-import Paciente from '@/models/pacientes.js';
+import Medida from '#models/medidas.js';
+import Paciente from '#models/pacientes.js';
 
 export class CriarMedidaUseCase {
     async execute(idPaciente, medidaData) {

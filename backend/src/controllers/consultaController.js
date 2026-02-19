@@ -1,5 +1,5 @@
-import { AgendarConsultaUseCase } from '@/useCases/consulta/AgendarConsultaUseCase.js';
-import { ReagendarConsultaUseCase } from '@/useCases/consulta/ReagendarConsultaUseCase.js';
+import { AgendarConsultaUseCase } from '#useCases/consulta/AgendarConsultaUseCase.js';
+import { ReagendarConsultaUseCase } from '#useCases/consulta/ReagendarConsultaUseCase.js';
 
 const agendarConsultaUseCase = new AgendarConsultaUseCase();
 const reagendarConsultaUseCase = new ReagendarConsultaUseCase();

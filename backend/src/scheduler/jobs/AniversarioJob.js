@@ -1,4 +1,4 @@
-import { EnviarEmailAniversarioUseCase } from '@/useCases/email/EnviarEmailAniversarioUseCase.js';
+import { EnviarEmailAniversarioUseCase } from '#useCases/email/EnviarEmailAniversarioUseCase.js';
 
 export async function aniversarioJob() {
     try {

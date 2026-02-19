@@ -1,7 +1,7 @@
-import { CriarDietaUseCase } from '@/useCases/dieta/CriarDietaUseCase.js';
-import { GetDietasUseCase } from '@/useCases/dieta/GetDietasUseCase.js';
-import { GetDietaUseCase } from '@/useCases/dieta/GetDietaUseCase.js';
-import { EditarDietaUseCase } from '@/useCases/dieta/EditarDietaUseCase.js';
+import { CriarDietaUseCase } from '#useCases/dieta/CriarDietaUseCase.js';
+import { GetDietasUseCase } from '#useCases/dieta/GetDietasUseCase.js';
+import { GetDietaUseCase } from '#useCases/dieta/GetDietaUseCase.js';
+import { EditarDietaUseCase } from '#useCases/dieta/EditarDietaUseCase.js';
 
 const criarDietaUseCase = new CriarDietaUseCase();
 const getDietasUseCase = new GetDietasUseCase();

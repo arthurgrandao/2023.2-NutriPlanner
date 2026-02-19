@@ -1,6 +1,6 @@
 import express from 'express';
-import { criarAlimento, getAlimentos, getAlimento, editarAlimento, deletarAlimento } from '@/controllers/alimentoController.js';
-import authMiddleware from '@/middlewares/authMiddleware.js';
+import { criarAlimento, getAlimentos, getAlimento, editarAlimento, deletarAlimento } from '#controllers/alimentoController.js';
+import authMiddleware from '#middlewares/authMiddleware.js';
 
 const router = express.Router();
 

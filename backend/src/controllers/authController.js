@@ -1,6 +1,6 @@
-import { LoginUseCase } from '@/useCases/auth/LoginUseCase.js';
-import { CriarUsuarioUseCase } from '@/useCases/auth/CriarUsuarioUseCase.js';
-import { VerificarAutenticacaoUseCase } from '@/useCases/auth/VerificarAutenticacaoUseCase.js';
+import { LoginUseCase } from '#useCases/auth/LoginUseCase.js';
+import { CriarUsuarioUseCase } from '#useCases/auth/CriarUsuarioUseCase.js';
+import { VerificarAutenticacaoUseCase } from '#useCases/auth/VerificarAutenticacaoUseCase.js';
 
 const loginUseCase = new LoginUseCase();
 const criarUsuarioUseCase = new CriarUsuarioUseCase();

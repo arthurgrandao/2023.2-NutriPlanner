@@ -1,5 +1,5 @@
-import Paciente from '@/models/pacientes.js';
-import { EmailService } from '@/services/EmailService.js';
+import Paciente from '#models/pacientes.js';
+import { EmailService } from '#services/EmailService.js';
 
 export class EnviarEmailAniversarioUseCase {
     constructor() {

@@ -1,10 +1,10 @@
 import validator from 'validator';
-import { CadastroPacienteUseCase } from '@/useCases/paciente/CadastroPacienteUseCase.js';
-import { BuscarPacientesUseCase } from '@/useCases/paciente/BuscarPacientesUseCase.js';
-import { GetPacienteUseCase } from '@/useCases/paciente/GetPacienteUseCase.js';
-import { UpdatePacienteUseCase } from '@/useCases/paciente/UpdatePacienteUseCase.js';
-import { BuscaQuantidadeUseCase } from '@/useCases/paciente/BuscaQuantidadeUseCase.js';
-import { BuscaAniversariantesUseCase } from '@/useCases/paciente/BuscaAniversariantesUseCase.js';
+import { CadastroPacienteUseCase } from '#useCases/paciente/CadastroPacienteUseCase.js';
+import { BuscarPacientesUseCase } from '#useCases/paciente/BuscarPacientesUseCase.js';
+import { GetPacienteUseCase } from '#useCases/paciente/GetPacienteUseCase.js';
+import { UpdatePacienteUseCase } from '#useCases/paciente/UpdatePacienteUseCase.js';
+import { BuscaQuantidadeUseCase } from '#useCases/paciente/BuscaQuantidadeUseCase.js';
+import { BuscaAniversariantesUseCase } from '#useCases/paciente/BuscaAniversariantesUseCase.js';
 
 const cadastroPacienteUseCase = new CadastroPacienteUseCase();
 const buscarPacientesUseCase = new BuscarPacientesUseCase();

@@ -1,7 +1,7 @@
-import { CriarTreinoUseCase } from '@/useCases/treino/CriarTreinoUseCase.js';
-import { GetTreinosUseCase } from '@/useCases/treino/GetTreinosUseCase.js';
-import { GetTreinoUseCase } from '@/useCases/treino/GetTreinoUseCase.js';
-import { EditarTreinoUseCase } from '@/useCases/treino/EditarTreinoUseCase.js';
+import { CriarTreinoUseCase } from '#useCases/treino/CriarTreinoUseCase.js';
+import { GetTreinosUseCase } from '#useCases/treino/GetTreinosUseCase.js';
+import { GetTreinoUseCase } from '#useCases/treino/GetTreinoUseCase.js';
+import { EditarTreinoUseCase } from '#useCases/treino/EditarTreinoUseCase.js';
 
 const criarTreinoUseCase = new CriarTreinoUseCase();
 const getTreinosUseCase = new GetTreinosUseCase();

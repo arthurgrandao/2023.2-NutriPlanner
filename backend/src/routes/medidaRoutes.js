@@ -1,5 +1,5 @@
 import express from 'express';
-import * as medidas from '@/controllers/medidaController.js';
+import * as medidas from '#controllers/medidaController.js';
 
 const routes = express.Router();
 

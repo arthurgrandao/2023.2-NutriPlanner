@@ -1,4 +1,4 @@
-import Paciente from '@/models/pacientes.js';
+import Paciente from '#models/pacientes.js';
 
 export class BuscaAniversariantesUseCase {
     async execute() {

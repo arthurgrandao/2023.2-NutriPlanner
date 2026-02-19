@@ -1,4 +1,4 @@
-import Medida from '@/models/medidas.js';
+import Medida from '#models/medidas.js';
 
 export class DeletarMedidaUseCase {
     async execute(idMedida) {

@@ -1,8 +1,8 @@
-import { CriarMedidaUseCase } from '@/useCases/medida/CriarMedidaUseCase.js';
-import { ObterMedidasPacienteUseCase } from '@/useCases/medida/ObterMedidasPacienteUseCase.js';
-import { ObterMedidaUseCase } from '@/useCases/medida/ObterMedidaUseCase.js';
-import { AtualizarMedidaUseCase } from '@/useCases/medida/AtualizarMedidaUseCase.js';
-import { DeletarMedidaUseCase } from '@/useCases/medida/DeletarMedidaUseCase.js';
+import { CriarMedidaUseCase } from '#useCases/medida/CriarMedidaUseCase.js';
+import { ObterMedidasPacienteUseCase } from '#useCases/medida/ObterMedidasPacienteUseCase.js';
+import { ObterMedidaUseCase } from '#useCases/medida/ObterMedidaUseCase.js';
+import { AtualizarMedidaUseCase } from '#useCases/medida/AtualizarMedidaUseCase.js';
+import { DeletarMedidaUseCase } from '#useCases/medida/DeletarMedidaUseCase.js';
 
 const criarMedidaUseCase = new CriarMedidaUseCase();
 const obterMedidasPacienteUseCase = new ObterMedidasPacienteUseCase();

@@ -1,4 +1,4 @@
-import Dieta from '@/models/dietas.js';
+import Dieta from '#models/dietas.js';
 
 export class CriarDietaUseCase {
     async execute(idPaciente, dietaData) {

@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
-import Usuario from '@/models/usuarios.js';
-import { gerarToken } from '@/config/jwt.js';
+import Usuario from '#models/usuarios.js';
+import { gerarToken } from '#config/jwt.js';
 
 export class LoginUseCase {
     async execute(email, senha) {

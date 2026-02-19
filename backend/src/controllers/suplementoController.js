@@ -1,8 +1,8 @@
-import CriarSupplementoUseCase from '@/useCases/suplemento/CriarSupplementoUseCase.js';
-import GetSupplementosUseCase from '@/useCases/suplemento/GetSupplementosUseCase.js';
-import GetSupplementoUseCase from '@/useCases/suplemento/GetSupplementoUseCase.js';
-import EditarSupplementoUseCase from '@/useCases/suplemento/EditarSupplementoUseCase.js';
-import DeletarSupplementoUseCase from '@/useCases/suplemento/DeletarSupplementoUseCase.js';
+import CriarSupplementoUseCase from '#useCases/suplemento/CriarSupplementoUseCase.js';
+import GetSupplementosUseCase from '#useCases/suplemento/GetSupplementosUseCase.js';
+import GetSupplementoUseCase from '#useCases/suplemento/GetSupplementoUseCase.js';
+import EditarSupplementoUseCase from '#useCases/suplemento/EditarSupplementoUseCase.js';
+import DeletarSupplementoUseCase from '#useCases/suplemento/DeletarSupplementoUseCase.js';
 
 const criarSupplementoUseCase = new CriarSupplementoUseCase();
 const getSupplementosUseCase = new GetSupplementosUseCase();

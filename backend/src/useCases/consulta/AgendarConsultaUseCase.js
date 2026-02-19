@@ -1,8 +1,8 @@
 import nodemailer from 'nodemailer';
 import ics from 'ics';
-import Paciente from '@/models/pacientes.js';
-import Consulta from '@/models/consultas.js';
-import { EmailService } from '@/services/EmailService.js';
+import Paciente from '#models/pacientes.js';
+import Consulta from '#models/consultas.js';
+import { EmailService } from '#services/EmailService.js';
 import dotenv from 'dotenv';
 
 dotenv.config();

@@ -1,4 +1,4 @@
-import Exercicio from '@/models/exercicios.js';
+import Exercicio from '#models/exercicios.js';
 
 export class GetExerciciosUseCase {
     async execute() {

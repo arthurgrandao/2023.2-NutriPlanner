@@ -1,7 +1,7 @@
-import Paciente from '@/models/pacientes.js';
-import Dieta from '@/models/dietas.js';
-import { EmailService } from '@/services/EmailService.js';
-import { PDFService } from '@/services/PDFService.js';
+import Paciente from '#models/pacientes.js';
+import Dieta from '#models/dietas.js';
+import { EmailService } from '#services/EmailService.js';
+import { PDFService } from '#services/PDFService.js';
 
 export class EnviarEmailDietaUseCase {
     constructor() {

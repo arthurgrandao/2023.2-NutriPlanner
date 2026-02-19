@@ -1,8 +1,8 @@
-import CriarVegetalUseCase from '@/useCases/vegetal/CriarVegetalUseCase.js';
-import GetVegetaisUseCase from '@/useCases/vegetal/GetVegetaisUseCase.js';
-import GetVegetalUseCase from '@/useCases/vegetal/GetVegetalUseCase.js';
-import EditarVegetalUseCase from '@/useCases/vegetal/EditarVegetalUseCase.js';
-import DeletarVegetalUseCase from '@/useCases/vegetal/DeletarVegetalUseCase.js';
+import CriarVegetalUseCase from '#useCases/vegetal/CriarVegetalUseCase.js';
+import GetVegetaisUseCase from '#useCases/vegetal/GetVegetaisUseCase.js';
+import GetVegetalUseCase from '#useCases/vegetal/GetVegetalUseCase.js';
+import EditarVegetalUseCase from '#useCases/vegetal/EditarVegetalUseCase.js';
+import DeletarVegetalUseCase from '#useCases/vegetal/DeletarVegetalUseCase.js';
 
 const criarVegetalUseCase = new CriarVegetalUseCase();
 const getVegetaisUseCase = new GetVegetaisUseCase();

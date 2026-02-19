@@ -1,5 +1,5 @@
 import diacritic from 'diacritic';
-import Paciente from '@/models/pacientes.js';
+import Paciente from '#models/pacientes.js';
 
 export class BuscarPacientesUseCase {
     async execute(nome = '') {

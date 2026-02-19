@@ -1,4 +1,4 @@
-import { GetExerciciosUseCase } from '@/useCases/exercicio/GetExerciciosUseCase.js';
+import { GetExerciciosUseCase } from '#useCases/exercicio/GetExerciciosUseCase.js';
 
 const getExerciciosUseCase = new GetExerciciosUseCase();
 

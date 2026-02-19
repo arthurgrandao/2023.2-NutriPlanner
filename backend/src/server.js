@@ -3,20 +3,20 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 // import routes from './routes.js';
 
-import authRoutes from '@/routes/authRoutes.js';
-import pacienteRoutes from '@/routes/pacienteRoutes.js';
-import medidaRoutes from '@/routes/medidaRoutes.js';
-import consultaRoutes from '@/routes/consultaRoutes.js';
-import treinoRoutes from '@/routes/treinoRoutes.js';
-import dietaRoutes from '@/routes/dietaRoutes.js';
-import alimentoRoutes from '@/routes/alimentoRoutes.js';
-import vegetalRoutes from '@/routes/vegetalRoutes.js';
-import suplementoRoutes from '@/routes/suplementoRoutes.js';
-import emailRoutes from '@/routes/emailRoutes.js';
-import pdfRoutes from '@/routes/pdfRoutes.js';
-import verificarAutenticacao from '@/middlewares/authMiddleware.js';
-import { conectarBancoDados } from '@/config/db.js';
-import { inicializarScheduler } from '@/scheduler/index.js';
+import authRoutes from '#routes/authRoutes.js';
+import pacienteRoutes from '#routes/pacienteRoutes.js';
+import medidaRoutes from '#routes/medidaRoutes.js';
+import consultaRoutes from '#routes/consultaRoutes.js';
+import treinoRoutes from '#routes/treinoRoutes.js';
+import dietaRoutes from '#routes/dietaRoutes.js';
+import alimentoRoutes from '#routes/alimentoRoutes.js';
+import vegetalRoutes from '#routes/vegetalRoutes.js';
+import suplementoRoutes from '#routes/suplementoRoutes.js';
+import emailRoutes from '#routes/emailRoutes.js';
+import pdfRoutes from '#routes/pdfRoutes.js';
+import verificarAutenticacao from '#middlewares/authMiddleware.js';
+import { conectarBancoDados } from '#config/db.js';
+import { inicializarScheduler } from '#scheduler/index.js';
 
 dotenv.config();
 
