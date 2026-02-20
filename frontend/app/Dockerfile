@@ -1,18 +1,19 @@
-FROM node:18-alpine
+FROM node:18-alpine AS builder
 
 WORKDIR /app
 
-# Copiar package files
 COPY package*.json ./
-
-# Instalar dependências
 RUN npm install
 
-# Copiar código fonte
 COPY . .
 
-# Expor porta
+FROM node:18-alpine AS runtime
+
+WORKDIR /app
+
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app .
+
 EXPOSE 5173
 
-# Comando padrão
 CMD ["npm", "run", "dev", "--", "--host"]
