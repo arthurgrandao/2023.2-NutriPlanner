@@ -284,9 +284,11 @@ export class PDFService {
         `;
     }
 
-    formatarNomeExercicio(nome) {
-        if (!nome) return 'Exercicio sem nome';
-        if (/^[a-f0-9]{24}$/i.test(nome)) return 'Exercicio nao cadastrado';
+    formatarNomeExercicio(exercicio) {
+        const nome = exercicio.idExercicio && exercicio.idExercicio.nome
+            ? exercicio.idExercicio.nome
+            : null;
+        if (!nome) return 'Exercicio nao cadastrado';
         return nome;
     }
 
@@ -348,8 +350,8 @@ export class PDFService {
                         </thead>
                         <tbody>
                             ${sessao.exercicios.map(ex => {
-                                const nomeExercicio = this.formatarNomeExercicio(ex.nome);
-                                const isInvalido = nomeExercicio !== ex.nome;
+                                const nomeExercicio = this.formatarNomeExercicio(ex);
+                                const isInvalido = nomeExercicio === 'Exercicio nao cadastrado';
                                 return `
                                 <tr>
                                     <td${isInvalido ? ' class="exercicio-invalido"' : ''}>${nomeExercicio}${ex.tecnicaAvancada ? `<div class="tecnica">${ex.tecnicaAvancada}</div>` : ''}</td>
@@ -545,10 +547,10 @@ export class PDFService {
     }
 
     gerarHTMLRelatarioConsulta(consulta, paciente, anotacoes) {
-        const dataConsulta = new Date(consulta.dtConsulta).toLocaleDateString('pt-BR');
-        const horaConsulta = new Date(consulta.dtConsulta).toLocaleTimeString('pt-BR', { 
-            hour: '2-digit', 
-            minute: '2-digit' 
+        const dataConsulta = new Date(consulta.dtInicio).toLocaleDateString('pt-BR');
+        const horaConsulta = new Date(consulta.dtInicio).toLocaleTimeString('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit'
         });
 
         return `

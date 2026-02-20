@@ -55,7 +55,7 @@ export class EmailService {
      */
     async enviarAgendamentoConsulta(paciente, consulta) {
         try {
-            const dataFormatada = new Date(consulta.dtConsulta).toLocaleString('pt-BR', {
+            const dataFormatada = new Date(consulta.dtInicio).toLocaleString('pt-BR', {
                 timeZone: 'America/Sao_Paulo',
                 day: 'numeric',
                 month: 'numeric',
@@ -94,7 +94,7 @@ export class EmailService {
      */
     async enviarReagendamentoConsulta(paciente, consulta) {
         try {
-            const dataFormatada = new Date(consulta.dtConsulta).toLocaleString('pt-BR', {
+            const dataFormatada = new Date(consulta.dtInicio).toLocaleString('pt-BR', {
                 timeZone: 'America/Sao_Paulo',
                 day: 'numeric',
                 month: 'numeric',
@@ -112,15 +112,54 @@ export class EmailService {
             };
 
             const resultado = await this.transporter.sendMail(mailOptions);
-            
+
             console.log(`Email de reagendamento enviado para ${paciente.nome}`);
-            
+
             return {
                 sucesso: true,
                 messageId: resultado.messageId
             };
         } catch (error) {
             console.error(`Erro ao enviar email de reagendamento para ${paciente.email}:`, error);
+            return {
+                sucesso: false,
+                erro: error.message
+            };
+        }
+    }
+
+    /**
+     * Enviar email cancelamento de consulta
+     */
+    async enviarCancelamentoConsulta(paciente, consulta) {
+        try {
+            const dataFormatada = new Date(consulta.dtInicio).toLocaleString('pt-BR', {
+                timeZone: 'America/Sao_Paulo',
+                day: 'numeric',
+                month: 'numeric',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: 'numeric'
+            });
+
+            const mailOptions = {
+                from: `"${process.env.SENDER_NAME || 'Leonardo de Lima'}" <${process.env.SENDER_EMAIL || 'noreply@nutriplanner.com'}>`,
+                to: paciente.email,
+                subject: `Cancelamento de Consulta Nutricional - ${dataFormatada}`,
+                html: this.gerarHTMLCancelamentoConsulta(paciente.nome, dataFormatada, consulta.local),
+                icalEvent: consulta.icalEvent || undefined
+            };
+
+            const resultado = await this.transporter.sendMail(mailOptions);
+
+            console.log(`Email de cancelamento enviado para ${paciente.nome}`);
+
+            return {
+                sucesso: true,
+                messageId: resultado.messageId
+            };
+        } catch (error) {
+            console.error(`Erro ao enviar email de cancelamento para ${paciente.email}:`, error);
             return {
                 sucesso: false,
                 erro: error.message
@@ -358,6 +397,57 @@ export class EmailService {
             
             <p>O arquivo atualizado em anexo pode ser importado em sua agenda.</p>
             
+            <div class="signature">
+                <p>Com carinho,</p>
+                <p><strong>Leonardo de Lima</strong></p>
+            </div>
+        </div>
+        <div class="footer">
+            <p>Esta é uma mensagem automática. Por favor, não responda.</p>
+        </div>
+    </div>
+</body>
+</html>
+        `;
+    }
+
+    gerarHTMLCancelamentoConsulta(nome, data, local) {
+        return `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #506175; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; background: #f5f5f5; border-radius: 8px; }
+        .header { background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); color: #FFFFFF; padding: 30px 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #FFFFFF; padding: 30px; border-radius: 0 0 8px 8px; }
+        .info-box { background: #fdf2f2; border-left: 4px solid #e74c3c; padding: 15px; margin: 20px 0; border-radius: 4px; }
+        .info-box strong { display: block; color: #c0392b; margin-bottom: 5px; }
+        .signature { margin-top: 30px; color: #506175; font-size: 14px; }
+        .footer { text-align: center; margin-top: 20px; color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Consulta Cancelada</h1>
+        </div>
+        <div class="content">
+            <p>Olá, ${nome}!</p>
+            <p>Informamos que sua consulta nutricional foi cancelada. Seguem os detalhes da consulta cancelada:</p>
+
+            <div class="info-box">
+                <strong>📅 Data:</strong> ${data}
+            </div>
+            <div class="info-box">
+                <strong>📍 Local:</strong> ${local}
+            </div>
+
+            <p style="margin-top: 30px; color: #666; font-size: 14px;">
+                Caso deseje reagendar, entre em contato conosco.
+            </p>
+
             <div class="signature">
                 <p>Com carinho,</p>
                 <p><strong>Leonardo de Lima</strong></p>

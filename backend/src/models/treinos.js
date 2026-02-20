@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import Exercicio from './exercicios.js';
 
 const treinoSchema = new mongoose.Schema(
     {
@@ -44,9 +43,10 @@ const treinoSchema = new mongoose.Schema(
                 },
                 exercicios: {
                     type: [{
-                        nome: {
-                            type: String,
-                            required: [true, "O exercício deve ter nome!"]
+                        idExercicio: {
+                            type: mongoose.Schema.ObjectId,
+                            ref: 'Exercicio',
+                            required: [true, "O exercício deve ter referência!"]
                         },
                         series: {
                             type: Number,
@@ -79,14 +79,6 @@ const treinoSchema = new mongoose.Schema(
         }
     }
 );
-
-treinoSchema.pre('save', function (next) {
-    this.populate({
-        path: 'sessoes.exercicios.nome',
-        select: 'nome'
-    })
-    next();
-});
 
 const Treino = mongoose.model('Treino', treinoSchema, 'Treinos');
 

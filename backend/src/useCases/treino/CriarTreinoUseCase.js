@@ -7,6 +7,8 @@ export class CriarTreinoUseCase {
             ...treinoData
         });
 
+        await newTreino.populate('sessoes.exercicios.idExercicio');
+
         return {
             newTreino
         };

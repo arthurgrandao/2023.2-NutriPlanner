@@ -13,7 +13,8 @@ export const downloadPDFTreino = async (req, res) => {
     try {
         const { idPaciente, idTreino } = req.params;
 
-        const treino = await Treino.findOne({ _id: idTreino, idPaciente });
+        const treino = await Treino.findOne({ _id: idTreino, idPaciente })
+            .populate('sessoes.exercicios.idExercicio');
         if (!treino) {
             return res.status(404).json({
                 status: "falha",

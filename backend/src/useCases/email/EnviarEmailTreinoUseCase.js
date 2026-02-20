@@ -22,7 +22,8 @@ export class EnviarEmailTreinoUseCase {
             throw error;
         }
 
-        const treino = await Treino.findOne({ _id: idTreino, idPaciente });
+        const treino = await Treino.findOne({ _id: idTreino, idPaciente })
+            .populate('sessoes.exercicios.idExercicio');
         if (!treino) {
             const error = new Error('Treino nao encontrado');
             error.statusCode = 404;
