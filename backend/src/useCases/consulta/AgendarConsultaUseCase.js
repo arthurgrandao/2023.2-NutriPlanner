@@ -16,16 +16,15 @@ const validarPaciente = async (paciente) => {
   return true;
 };
 
-const checarHorario = async (dataInicio) => {
+const checarHorario = async (dataInicio, dataFim) => {
   if (dataInicio <= new Date()) {
     return false;
   }
 
-  const tempoMinimo = new Date(dataInicio.getTime() - 50 * 60 * 1000);
-  const tempoMaximo = new Date(dataInicio.getTime() + 50 * 60 * 1000);
-
   const consultaExistente = await Consulta.findOne({
-    dtConsulta: { $gte: tempoMinimo, $lt: tempoMaximo },
+    $or: [
+      { dtInicio: { $lt: dataFim }, dtFim: { $gt: dataInicio } },
+    ]
   });
 
   if (consultaExistente != null)
@@ -38,12 +37,13 @@ export class AgendarConsultaUseCase {
     this.emailService = new EmailService();
   }
 
-  async execute(idPaciente, dtConsulta, local) {
-    const data = new Date(dtConsulta);
+  async execute(idPaciente, dtInicio, dtFim, local) {
+    const dataInicio = new Date(dtInicio);
+    const dataFim = new Date(dtFim);
 
     const [paciente, horarioDisponivel] = await Promise.all([
       Paciente.findById(idPaciente, 'ativo nome email'),
-      checarHorario(data)
+      checarHorario(dataInicio, dataFim)
     ]);
 
     const valPaciente = await validarPaciente(paciente);
@@ -62,8 +62,8 @@ export class AgendarConsultaUseCase {
     // Cria o evento iCalendar
     const event = {
       productId: 'Leonardo de Lima/NutriPlanner',
-      start: [data.getFullYear(), data.getMonth() + 1, data.getDate(), data.getHours(), data.getMinutes()],
-      duration: { minutes: 50 },
+      start: [dataInicio.getFullYear(), dataInicio.getMonth() + 1, dataInicio.getDate(), dataInicio.getHours(), dataInicio.getMinutes()],
+      end: [dataFim.getFullYear(), dataFim.getMonth() + 1, dataFim.getDate(), dataFim.getHours(), dataFim.getMinutes()],
       title: 'Consulta Nutricional',
       location: local,
       status: 'CONFIRMED',
@@ -91,14 +91,16 @@ export class AgendarConsultaUseCase {
     // Cadastra a consulta no banco de dados
     const consulta = await Consulta.create({
       idPaciente: paciente._id,
-      dtConsulta: data,
+      dtInicio: dataInicio,
+      dtFim: dataFim,
       uid: uid,
       local: local,
     });
 
     // Enviar email usando o EmailService
     await this.emailService.enviarAgendamentoConsulta(paciente, {
-      dtConsulta: data,
+      dtInicio: dataInicio,
+      dtFim: dataFim,
       local: local,
       icalEvent: arqIcs
     });

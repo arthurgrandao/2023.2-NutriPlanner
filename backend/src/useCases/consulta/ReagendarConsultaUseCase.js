@@ -6,16 +6,15 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const checarHorario = async (dataInicio) => {
+const checarHorario = async (dataInicio, dataFim) => {
   if (dataInicio <= new Date()) {
     return false;
   }
 
-  const tempoMinimo = new Date(dataInicio.getTime() - 50 * 60 * 1000);
-  const tempoMaximo = new Date(dataInicio.getTime() + 50 * 60 * 1000);
-
   const consultaExistente = await Consulta.findOne({
-    dtConsulta: { $gte: tempoMinimo, $lt: tempoMaximo },
+    $or: [
+      { dtInicio: { $lt: dataFim }, dtFim: { $gt: dataInicio } },
+    ]
   });
 
   if (consultaExistente != null)
@@ -28,9 +27,10 @@ export class ReagendarConsultaUseCase {
     this.emailService = new EmailService();
   }
 
-  async execute(idPaciente, idConsulta, dtConsulta, local) {
-    const data = new Date(dtConsulta);
-    const horarioDisponivel = await checarHorario(data);
+  async execute(idPaciente, idConsulta, dtInicio, dtFim, local) {
+    const dataInicio = new Date(dtInicio);
+    const dataFim = new Date(dtFim);
+    const horarioDisponivel = await checarHorario(dataInicio, dataFim);
 
     if (!horarioDisponivel) {
       const error = new Error('Horario indisponível');
@@ -40,18 +40,16 @@ export class ReagendarConsultaUseCase {
 
     let updateFields = {};
 
-    if ((dtConsulta !== undefined && dtConsulta !== null)) {
-      updateFields = {
-        ...updateFields,
-        dtConsulta: dtConsulta
-      };
+    if (dtInicio !== undefined && dtInicio !== null) {
+      updateFields.dtInicio = dataInicio;
+    }
+
+    if (dtFim !== undefined && dtFim !== null) {
+      updateFields.dtFim = dataFim;
     }
 
     if (local !== undefined && local !== null) {
-      updateFields = {
-        ...updateFields,
-        local: local
-      };
+      updateFields.local = local;
     }
 
     const consulta = await Consulta.findOneAndUpdate(
@@ -77,10 +75,12 @@ export class ReagendarConsultaUseCase {
     const paciente = await Paciente.findById(idPaciente, 'ativo nome email');
 
     // Cria o evento iCalendar
+    const dtInicioConsulta = consulta.dtInicio;
+    const dtFimConsulta = consulta.dtFim;
     const event = {
       productId: 'Leonardo de Lima/NutriPlanner',
-      start: [data.getFullYear(), data.getMonth() + 1, data.getDate(), data.getHours(), data.getMinutes()],
-      duration: { minutes: 50 },
+      start: [dtInicioConsulta.getFullYear(), dtInicioConsulta.getMonth() + 1, dtInicioConsulta.getDate(), dtInicioConsulta.getHours(), dtInicioConsulta.getMinutes()],
+      end: [dtFimConsulta.getFullYear(), dtFimConsulta.getMonth() + 1, dtFimConsulta.getDate(), dtFimConsulta.getHours(), dtFimConsulta.getMinutes()],
       title: 'Consulta Nutricional',
       location: consulta.local,
       status: 'CONFIRMED',
@@ -103,7 +103,8 @@ export class ReagendarConsultaUseCase {
 
     // Enviar email usando o EmailService
     await this.emailService.enviarReagendamentoConsulta(paciente, {
-      dtConsulta: data,
+      dtInicio: consulta.dtInicio,
+      dtFim: consulta.dtFim,
       local: consulta.local,
       icalEvent: arqIcs
     });

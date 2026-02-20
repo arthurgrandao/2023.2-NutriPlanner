@@ -13,14 +13,18 @@ const consultaSchema = new mongoose.Schema({
         unique:true,
         immutable: true
     },
-    dtConsulta: {
+    dtInicio: {
+        type: Date,
+        required: true,
+    },
+    dtFim: {
         type: Date,
         required: true,
     },
     local: { 
         type: String,
         required: true,
-        enum: ['Consultório', 'Online'],
+        // enum: ['Consultório', 'Online'],
     },
 });
 

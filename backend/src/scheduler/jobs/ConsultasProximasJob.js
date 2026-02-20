@@ -9,7 +9,7 @@ export async function consultasProximasJob() {
         const emTresDias = new Date(agora.getTime() + 3 * 24 * 60 * 60 * 1000);
 
         const consultasProximas = await Consulta.find({
-            dtConsulta: {
+            dtInicio: {
                 $gte: agora,
                 $lte: emTresDias
             },

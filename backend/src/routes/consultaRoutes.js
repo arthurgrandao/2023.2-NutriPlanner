@@ -7,4 +7,6 @@ routes.route('/:idPaciente').post(consultas.agendarConsulta);
 
 routes.route('/:idPaciente/:idConsulta').patch(consultas.reagendarConsulta);
 
+routes.route('/:idPaciente/:idConsulta').delete(consultas.cancelarConsulta);
+
 export default routes;
