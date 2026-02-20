@@ -60,6 +60,21 @@ services:
       - nutriplanner-network
     command: npm run dev
 
+  mongo-express:
+      image: mongo-express
+      restart: always
+      ports:
+        - 8081:8081
+      environment:
+        # Connects to the 'mongodb' service on port 27017
+        - ME_CONFIG_MONGODB_URL=mongodb://mongodb:27017/NutriPlanner
+        - ME_CONFIG_BASICAUTH_USERNAME=mongodb
+        - ME_CONFIG_BASICAUTH_PASSWORD=mongodb
+      networks:
+        - nutriplanner-network
+      depends_on:
+      - mongodb
+
 volumes:
   mongodb_data:
     driver: local
