@@ -18,6 +18,8 @@ import verificarAutenticacao from '#middlewares/authMiddleware.js';
 import { conectarBancoDados } from '#config/db.js';
 import { inicializarScheduler } from '#scheduler/index.js';
 
+// ==================== CONFIGURAÇÕES INICIAIS ====================
+
 dotenv.config();
 
 const app = express();
@@ -31,18 +33,13 @@ app.use(
 
 app.use(express.json());
 app.use(cors());
-// app.use(routes);
 
 const port = process.env.PORT || 3000;
 
 const iniciarServidor = async () => {
     try {
-        // Conectar ao banco de dados
         await conectarBancoDados();
-
-        // Inicializar scheduler
         inicializarScheduler();
-
         app.listen(port, () => {
             console.log(`Servidor rodando na porta ${port}`);
         });
@@ -54,10 +51,9 @@ const iniciarServidor = async () => {
 
 iniciarServidor();
 
-// ==================== ROTAS ====================
+// =========================== ROTAS ==============================
 
 app.use('/auth', authRoutes);
-
 app.use('/pacientes', verificarAutenticacao, pacienteRoutes);
 app.use('/medidas', verificarAutenticacao, medidaRoutes);
 app.use('/consultas', verificarAutenticacao, consultaRoutes);
@@ -68,6 +64,18 @@ app.use('/vegetais', verificarAutenticacao, vegetalRoutes);
 app.use('/suplementos', verificarAutenticacao, suplementoRoutes);
 app.use('/email', verificarAutenticacao, emailRoutes);
 app.use('/pdf', verificarAutenticacao, pdfRoutes);
+
+// LEMBRAR: retirar rotas públicas para teste
+// app.use('/pacientes', pacienteRoutes);
+// app.use('/medidas', medidaRoutes);
+// app.use('/consultas', consultaRoutes);
+// app.use('/treinos', treinoRoutes);
+// app.use('/dietas', dietaRoutes);
+// app.use('/alimentos', alimentoRoutes);
+// app.use('/vegetais', vegetalRoutes);
+// app.use('/suplementos', suplementoRoutes);
+// app.use('/email', emailRoutes);
+// app.use('/pdf', pdfRoutes);
 
 // ==================== MIDDLEWARE DE ERRO ====================
 

@@ -1,9 +1,11 @@
-import { PDFService } from '#services/PDFService.js';
+import { GerarPDFTreinoUseCase } from '#useCases/pdf/GerarPDFTreinoUseCase.js';
+import { GerarPDFDietaUseCase } from '#useCases/pdf/GerarPDFDietaUseCase.js';
 import Treino from '#models/treinos.js';
 import Dieta from '#models/dietas.js';
 import Paciente from '#models/pacientes.js';
 
-const pdfService = new PDFService();
+const gerarPDFTreinoUseCase = new GerarPDFTreinoUseCase();
+const gerarPDFDietaUseCase = new GerarPDFDietaUseCase();
 
 /**
  * Gerar e baixar PDF de treino
@@ -30,7 +32,7 @@ export const downloadPDFTreino = async (req, res) => {
             });
         }
 
-        const resultado = await pdfService.gerarPDFTreino(treino, paciente);
+        const resultado = await gerarPDFTreinoUseCase.execute(treino, paciente);
 
         if (!resultado.sucesso) {
             return res.status(500).json({
@@ -63,7 +65,7 @@ export const downloadPDFDieta = async (req, res) => {
             .populate('vegetaisSugeridos')
             .populate('refeicoes.alimentos.idAlimento')
             .populate('suplementacao.idSuplemento');
-        
+
         if (!dieta) {
             return res.status(404).json({
                 status: "falha",
@@ -79,7 +81,7 @@ export const downloadPDFDieta = async (req, res) => {
             });
         }
 
-        const resultado = await pdfService.gerarPDFDieta(dieta, paciente);
+        const resultado = await gerarPDFDietaUseCase.execute(dieta, paciente);
 
         if (!resultado.sucesso) {
             return res.status(500).json({

@@ -1,10 +1,10 @@
 import Consulta from '#models/consultas.js';
-import { EmailService } from '#services/EmailService.js';
+import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
 
 export async function consultasProximasJob() {
     try {
         console.log('Running consultation reminder job...');
-        
+
         const agora = new Date();
         const emTresDias = new Date(agora.getTime() + 3 * 24 * 60 * 60 * 1000);
 
@@ -22,15 +22,19 @@ export async function consultasProximasJob() {
         }
 
         let lembretesEnviados = 0;
-        const emailService = new EmailService();
+        const emailAdapter = new NodemailerAdapter();
 
         for (const consulta of consultasProximas) {
             try {
                 const paciente = consulta.idPaciente;
-                
-                // TODO: Implement enviarLembrete method in EmailService
-                await emailService.enviarLembrete(paciente, consulta);
-                
+
+                // TODO: Implement enviarLembrete logic
+                await emailAdapter.enviarEmail({
+                    to: paciente.email,
+                    subject: 'Lembrete de Consulta Nutricional',
+                    html: `<p>Olá, ${paciente.nome}! Lembrete da sua consulta.</p>`
+                });
+
                 consulta.lembradoEnviado = true;
                 await consulta.save();
                 lembretesEnviados++;

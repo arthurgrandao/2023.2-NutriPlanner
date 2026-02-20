@@ -1,8 +1,7 @@
-import nodemailer from 'nodemailer';
 import ics from 'ics';
 import Paciente from '#models/pacientes.js';
 import Consulta from '#models/consultas.js';
-import { EmailService } from '#services/EmailService.js';
+import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -33,8 +32,8 @@ const checarHorario = async (dataInicio, dataFim) => {
 };
 
 export class AgendarConsultaUseCase {
-  constructor() {
-    this.emailService = new EmailService();
+  constructor(emailAdapter = new NodemailerAdapter()) {
+    this.emailAdapter = emailAdapter;
   }
 
   async execute(idPaciente, dtInicio, dtFim, local) {
@@ -97,14 +96,79 @@ export class AgendarConsultaUseCase {
       local: local,
     });
 
-    // Enviar email usando o EmailService
-    await this.emailService.enviarAgendamentoConsulta(paciente, {
-      dtInicio: dataInicio,
-      dtFim: dataFim,
-      local: local,
+    // Enviar email usando o adapter
+    const dataFormatada = dataInicio.toLocaleString('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      day: 'numeric',
+      month: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric'
+    });
+
+    await this.emailAdapter.enviarEmail({
+      to: paciente.email,
+      subject: `Agendamento de Consulta Nutricional - ${dataFormatada}`,
+      html: this.gerarHTMLAgendamento(paciente.nome, dataFormatada, local),
       icalEvent: arqIcs
     });
 
     return consulta;
+  }
+
+  gerarHTMLAgendamento(nome, data, local) {
+    return `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #506175; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; background: #f5f5f5; border-radius: 8px; }
+        .header { background: linear-gradient(135deg, #68a797 0%, #76BFAC 100%); color: #FFFFFF; padding: 30px 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { background: #FFFFFF; padding: 30px; border-radius: 0 0 8px 8px; }
+        .info-box { background: #f0f5f3; border-left: 4px solid #68a797; padding: 15px; margin: 20px 0; border-radius: 4px; }
+        .info-box strong { display: block; color: #68a797; margin-bottom: 5px; }
+        .signature { margin-top: 30px; color: #506175; font-size: 14px; }
+        .footer { text-align: center; margin-top: 20px; color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Consulta Agendada!</h1>
+        </div>
+        <div class="content">
+            <p>Olá, ${nome}!</p>
+            <p>Sua consulta nutricional foi agendada com sucesso. Segue os detalhes:</p>
+
+            <div class="info-box">
+                <strong>Data:</strong> ${data}
+            </div>
+            <div class="info-box">
+                <strong>Local:</strong> ${local}
+            </div>
+            <div class="info-box">
+                <strong>Duração:</strong> 50 minutos
+            </div>
+
+            <p>Caso queira que essa consulta conste na sua agenda, o arquivo .ics em anexo pode ser importado diretamente em sua agenda.</p>
+
+            <p style="margin-top: 30px; color: #666; font-size: 14px;">
+                Qualquer dúvida ou necessidade de reagendamento, entre em contato conosco.
+            </p>
+
+            <div class="signature">
+                <p>Com carinho,</p>
+                <p><strong>Leonardo de Lima</strong></p>
+            </div>
+        </div>
+        <div class="footer">
+            <p>Esta é uma mensagem automática. Por favor, não responda.</p>
+        </div>
+    </div>
+</body>
+</html>
+    `;
   }
 }
