@@ -1,5 +1,5 @@
 import Paciente from '#models/pacientes.js';
-import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
+import { NodemailerAdapter } from '#useCases/@adapters/NodemailerAdapter.js';
 import dotenv from 'dotenv';
 
 dotenv.config();

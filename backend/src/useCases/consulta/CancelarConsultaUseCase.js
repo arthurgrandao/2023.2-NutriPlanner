@@ -1,7 +1,7 @@
 import ics from 'ics';
 import Paciente from '#models/pacientes.js';
 import Consulta from '#models/consultas.js';
-import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
+import { NodemailerAdapter } from '#useCases/@adapters/NodemailerAdapter.js';
 import { NotFoundError } from '#useCases/@errors/NotFoundError.js';
 
 export class CancelarConsultaUseCase {

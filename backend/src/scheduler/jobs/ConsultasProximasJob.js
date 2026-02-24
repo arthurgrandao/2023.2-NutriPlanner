@@ -1,5 +1,5 @@
 import Consulta from '#models/consultas.js';
-import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
+import { NodemailerAdapter } from '#useCases/@adapters/NodemailerAdapter.js';
 
 export async function consultasProximasJob() {
     try {

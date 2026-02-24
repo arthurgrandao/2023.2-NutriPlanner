@@ -1,6 +1,6 @@
 import Paciente from '#models/pacientes.js';
 import Treino from '#models/treinos.js';
-import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
+import { NodemailerAdapter } from '#useCases/@adapters/NodemailerAdapter.js';
 import { GerarPDFTreinoUseCase } from '#useCases/pdf/GerarPDFTreinoUseCase.js';
 
 export class EnviarEmailTreinoUseCase {

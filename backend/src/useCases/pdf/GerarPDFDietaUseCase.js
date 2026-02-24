@@ -1,4 +1,4 @@
-import { PuppeteerAdapter } from '#adapters/PuppeteerAdapter.js';
+import { PuppeteerAdapter } from '#useCases/@adapters/PuppeteerAdapter.js';
 
 export class GerarPDFDietaUseCase {
     constructor(pdfAdapter = new PuppeteerAdapter()) {

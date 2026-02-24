@@ -1,6 +1,6 @@
 import Paciente from '#models/pacientes.js';
 import Dieta from '#models/dietas.js';
-import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
+import { NodemailerAdapter } from '#useCases/@adapters/NodemailerAdapter.js';
 import { GerarPDFDietaUseCase } from '#useCases/pdf/GerarPDFDietaUseCase.js';
 
 export class EnviarEmailDietaUseCase {
