@@ -18,7 +18,7 @@ export const login = async (req, res) => {
             erro: false
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             mensagem: err.message,
             erro: true
@@ -37,7 +37,7 @@ export const criarUsuario = async (req, res) => {
             erro: false
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             mensagem: err.message,
             erro: true
@@ -55,7 +55,7 @@ export const verificarAutenticacaoStatus = (req, res) => {
             erro: false
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             mensagem: err.message,
             erro: true

@@ -19,7 +19,7 @@ export const agendarConsulta = async (req, res) => {
       data
     });
   } catch (err) {
-    const statusCode = err.statusCode || 500;
+    const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
     return res.status(statusCode).json({
       status: 'falha',
       message: err.message
@@ -40,7 +40,7 @@ export const reagendarConsulta = async (req, res) => {
       data
     });
   } catch (err) {
-    const statusCode = err.statusCode || 500;
+    const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
     return res.status(statusCode).json({
       status: 'falha',
       message: err.message
@@ -60,7 +60,7 @@ export const cancelarConsulta = async (req, res) => {
       data
     });
   } catch (err) {
-    const statusCode = err.statusCode || 500;
+    const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
     return res.status(statusCode).json({
       status: 'falha',
       message: err.message

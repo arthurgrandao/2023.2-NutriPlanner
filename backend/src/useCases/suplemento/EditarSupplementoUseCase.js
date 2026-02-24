@@ -1,4 +1,4 @@
-import Suplemento from '../../models/suplementos.js';
+import Suplemento from '#models/suplementos.js';
 
 export default class EditarSupplementoUseCase {
     async execute(idPaciente, idSuplemento, dadosAtualizados) {

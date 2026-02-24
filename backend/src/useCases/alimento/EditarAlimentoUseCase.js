@@ -1,4 +1,4 @@
-import Alimento from '../../models/alimentos.js';
+import Alimento from '#models/alimentos.js';
 
 export default class EditarAlimentoUseCase {
     async execute(idPaciente, idAlimento, dadosAtualizados) {

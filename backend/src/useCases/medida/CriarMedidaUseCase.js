@@ -1,28 +1,19 @@
 import Medida from '#models/medidas.js';
 import Paciente from '#models/pacientes.js';
+import { NotFoundError } from '#useCases/@errors/NotFoundError.js';
 
 export class CriarMedidaUseCase {
     async execute(idPaciente, medidaData) {
-        try {
-            // Verificar se paciente existe
-            const paciente = await Paciente.findById(idPaciente);
-            if (!paciente) {
-                const error = new Error('Paciente não encontrado!');
-                error.statusCode = 404;
-                throw error;
-            }
-
-            // Criar a medida com o idPaciente
-            const novaMedida = await Medida.create({
-                idPaciente,
-                ...medidaData,
-            });
-
-            return novaMedida;
-        } catch (err) {
-            const error = new Error(err.message);
-            error.statusCode = err.statusCode || 400;
-            throw error;
+        const paciente = await Paciente.findById(idPaciente);
+        if (!paciente) {
+            throw new NotFoundError('Paciente não encontrado!');
         }
+
+        const novaMedida = await Medida.create({
+            idPaciente,
+            ...medidaData,
+        });
+
+        return novaMedida;
     }
 }

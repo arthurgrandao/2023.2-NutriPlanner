@@ -2,6 +2,7 @@ import ics from 'ics';
 import Paciente from '#models/pacientes.js';
 import Consulta from '#models/consultas.js';
 import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
+import { NotFoundError } from '#useCases/@errors/NotFoundError.js';
 
 export class CancelarConsultaUseCase {
   constructor(emailAdapter = new NodemailerAdapter()) {
@@ -15,15 +16,11 @@ export class CancelarConsultaUseCase {
     });
 
     if (!consulta) {
-      const error = new Error('Consulta ou Paciente inválido');
-      error.statusCode = 404;
-      throw error;
+      throw new NotFoundError('Consulta ou Paciente inválido');
     }
 
     if (consulta.dtInicio <= new Date()) {
-      const error = new Error('Não é possível cancelar uma consulta passada');
-      error.statusCode = 400;
-      throw error;
+      throw new Error('Não é possível cancelar uma consulta passada');
     }
 
     const paciente = await Paciente.findById(idPaciente, 'nome email');
@@ -48,9 +45,7 @@ export class CancelarConsultaUseCase {
     const { error, value } = ics.createEvent(event);
 
     if (error) {
-      const err = new Error('Erro ao criar o evento iCalendar');
-      err.statusCode = 500;
-      throw err;
+      throw new Error('Erro ao criar o evento iCalendar');
     }
 
     const arqIcs = value;

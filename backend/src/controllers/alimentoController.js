@@ -21,7 +21,7 @@ export const criarAlimento = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -39,7 +39,7 @@ export const getAlimentos = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -57,7 +57,7 @@ export const getAlimento = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -76,7 +76,7 @@ export const editarAlimento = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -95,7 +95,7 @@ export const deletarAlimento = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message

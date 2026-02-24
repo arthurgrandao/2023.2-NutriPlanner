@@ -1,4 +1,4 @@
-import Vegetal from '../../models/vegetais.js';
+import Vegetal from '#models/vegetais.js';
 
 export default class GetVegetalUseCase {
     async execute(idPaciente, idVegetal) {

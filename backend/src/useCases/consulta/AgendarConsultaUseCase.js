@@ -2,6 +2,7 @@ import ics from 'ics';
 import Paciente from '#models/pacientes.js';
 import Consulta from '#models/consultas.js';
 import { NodemailerAdapter } from '#adapters/NodemailerAdapter.js';
+import { NotFoundError } from '#useCases/@errors/NotFoundError.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -47,15 +48,11 @@ export class AgendarConsultaUseCase {
 
     const valPaciente = await validarPaciente(paciente);
     if (!valPaciente) {
-      const error = new Error('Paciente inválido ou inativo');
-      error.statusCode = 404;
-      throw error;
+      throw new NotFoundError('Paciente inválido ou inativo');
     }
 
     if (!horarioDisponivel) {
-      const error = new Error('Horario indisponível');
-      error.statusCode = 404;
-      throw error;
+      throw new Error('Horario indisponível');
     }
 
     // Cria o evento iCalendar
@@ -75,9 +72,7 @@ export class AgendarConsultaUseCase {
     const { error, value } = ics.createEvent(event);
 
     if (error) {
-      const err = new Error('Erro ao criar o evento iCalendar');
-      err.statusCode = 500;
-      throw err;
+      throw new Error('Erro ao criar o evento iCalendar');
     }
 
     const arqIcs = value;

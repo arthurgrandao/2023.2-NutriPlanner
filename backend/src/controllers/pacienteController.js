@@ -47,7 +47,7 @@ export const cadastroPaciente = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -67,7 +67,7 @@ export const buscarPacientes = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -87,7 +87,7 @@ export const getPaciente = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -107,7 +107,7 @@ export const updatePaciente = async (req, res) => {
             message: "Paciente e medida atualizados com sucesso"
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -124,7 +124,7 @@ export const buscaQuantidade = async (req, res) => {
             dados: data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -141,7 +141,7 @@ export const buscaAniversariantes = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         return res.status(statusCode).json({
             status: "falha",
             message: err.message

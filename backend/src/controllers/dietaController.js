@@ -19,7 +19,7 @@ export const criaDieta = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -37,7 +37,7 @@ export const getDietas = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -55,7 +55,7 @@ export const getDieta = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
@@ -74,7 +74,7 @@ export const editarDieta = async (req, res) => {
             data
         });
     } catch (err) {
-        const statusCode = err.statusCode || 500;
+        const statusCode = err.name === 'NotFoundError' ? 404 : err.name === 'ValidationError' ? 422 : 400;
         res.status(statusCode).json({
             status: "falha",
             message: err.message
