@@ -10,7 +10,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/server.js",
-    "create-user": "node ./src/utils/createDefaultUser.js"
+    "create-user": "node ./src/utils/createDefaultUser.js",
+    "seed": "node ./src/utils/seedDatabase.js",
+    "seed-test": "node ./src/utils/seedTestData.js"
   },
   "author": "",
   "license": "ISC",
