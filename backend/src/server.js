@@ -14,6 +14,7 @@ import vegetalRoutes from '#routes/vegetalRoutes.js';
 import suplementoRoutes from '#routes/suplementoRoutes.js';
 import emailRoutes from '#routes/emailRoutes.js';
 import pdfRoutes from '#routes/pdfRoutes.js';
+import exercicioRoutes from '#routes/exercicioRoutes.js';
 import verificarAutenticacao from '#middlewares/authMiddleware.js';
 import { conectarBancoDados } from '#config/db.js';
 import { inicializarScheduler } from '#scheduler/index.js';
@@ -64,6 +65,7 @@ app.use('/vegetais', verificarAutenticacao, vegetalRoutes);
 app.use('/suplementos', verificarAutenticacao, suplementoRoutes);
 app.use('/email', verificarAutenticacao, emailRoutes);
 app.use('/pdf', verificarAutenticacao, pdfRoutes);
+app.use('/exercicios', verificarAutenticacao, exercicioRoutes);
 
 // LEMBRAR: retirar rotas públicas para teste
 // app.use('/pacientes', pacienteRoutes);
