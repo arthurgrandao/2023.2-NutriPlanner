@@ -27,13 +27,15 @@ const dietaSchema = new mongoose.Schema(
         consumoAgua: {
             type: Number,
             required: [true, "O consumo de água devem ser informado!"],
-            min: 0,
+            min: [0, 'O consumo de água não pode ser negativo!'],
+            max: [30, 'O consumo de água máximo é 30 litros!'],
             default: 0
         },
         consumoChas: {
             type: Number,
             required: [true, "O consumo de chás devem ser informado!"],
-            min: 0,
+            min: [0, 'O consumo de chás não pode ser negativo!'],
+            max: [30, 'O consumo de chás máximo é 30 litros!'],
             default: 0
         },
         vegetaisSugeridos: {
@@ -56,7 +58,8 @@ const dietaSchema = new mongoose.Schema(
                     quantidade: {
                         type: Number,
                         required: [true, "A quantidade deve ser informada!"],
-                        min: 0
+                        min: [0, 'A quantidade não pode ser negativa!'],
+                        max: [10000, 'A quantidade máxima é 10000!']
                     },
                     unidade: {
                         type: String,
@@ -104,7 +107,8 @@ const dietaSchema = new mongoose.Schema(
                                 quantidade: {
                                     type: Number,
                                     required: [true, "A quantidade deve ser informada!"],
-                                    min: 0
+                                    min: [0, 'A quantidade não pode ser negativa!'],
+                                    max: [10000, 'A quantidade máxima é 10000!']
                                 },
                                 unidade: {
                                     type: String,

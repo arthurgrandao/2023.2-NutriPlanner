@@ -33,11 +33,13 @@ const treinoSchema = new mongoose.Schema(
                 },
                 duracaoAerobico: {
                     type: Number,
+                    min: [0, 'A duração do aeróbico não pode ser negativa!'],
                     max: 1000, // min,
                     default: 0
                 },
                 tempoDescanso: {
                     type: Number,
+                    min: [0, 'O tempo de descanso não pode ser negativo!'],
                     max: 600, // seg,
                     default: 30
                 },
@@ -50,16 +52,19 @@ const treinoSchema = new mongoose.Schema(
                         },
                         series: {
                             type: Number,
+                            min: [1, 'O número de séries deve ser no mínimo 1!'],
                             max: 10,
                             required: [true, "O exercício deve ter número de series definido!"]
                         },
                         repeticoes: {
                             type: Number,
+                            min: [1, 'O número de repetições deve ser no mínimo 1!'],
                             max: 200,
                             required: [true, "O exercício deve ter número de repetições definido!"]
                         },
                         carga: {
                             type: Number,
+                            min: [0, 'A carga não pode ser negativa!'],
                             max: 500, // kg
                             default: 0
                         },
@@ -69,13 +74,17 @@ const treinoSchema = new mongoose.Schema(
                             default: ""
                         },
                     }],
-                    maxLength: 30,
-                    minLength: 1
+                    validate: [
+                        { validator: (v) => v.length >= 1, message: 'A sessão deve conter pelo menos 1 exercício!' },
+                        { validator: (v) => v.length <= 30, message: 'A sessão pode conter no máximo 30 exercícios!' }
+                    ]
                 },
 
             }],
-            maxLength: 7,
-            minLength: 1
+            validate: [
+                { validator: (v) => v.length >= 1, message: 'O treino deve conter pelo menos 1 sessão!' },
+                { validator: (v) => v.length <= 7, message: 'O treino pode conter no máximo 7 sessões!' }
+            ]
         }
     }
 );
