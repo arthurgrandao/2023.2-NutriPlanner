@@ -1,5 +1,5 @@
 import Exercicio from '#models/exercicios.js';
-import { NotFoundError } from '#errors/NotFoundError.js';
+import { NotFoundError } from '#useCases/@errors/NotFoundError.js';
 
 export class GetExercicioUseCase {
     async execute(idExercicio) {

@@ -35,7 +35,7 @@ app.use(
 app.use(express.json());
 app.use(cors());
 
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 8000;
 
 const iniciarServidor = async () => {
     try {
